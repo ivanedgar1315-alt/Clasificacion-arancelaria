@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Metadatos Esenciales -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis Arancelario Detallado | Clasificación Aduanera de Panamá (SA)</title>
+    <meta name="description" content="Informe técnico y legal exhaustivo sobre la clasificación arancelaria de 17 productos de las Secciones IX y X del Sistema Armonizado en la República de Panamá, incluyendo fundamento legal y criterios interpretativos (RGI 1 y 6).">
+    
+    <!-- Enlace a Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuración y Estilos Personalizados de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1e40af', // Azul oscuro
+                        'secondary-gray': '#4b5563', // Gris para texto
+                        'accent-red': '#ef4444', // Rojo para códigos
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Georgia', 'serif'],
+                        mono: ['Inconsolata', 'monospace']
+                    },
+                    boxShadow: {
+                        'deep': '0 15px 30px -5px rgba(0, 0, 0, 0.15), 0 5px 10px -5px rgba(0, 0, 0, 0.05)',
+                        'hover-glow': '0 0 20px rgba(30, 64, 175, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Importar fuente moderna Inter */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;400;600;700;900&family=Inconsolata:wght@400&display=swap');
+        
+        /* Estilos base del cuerpo */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Fondo muy claro */
+            line-height: 1.6;
+        }
+
+        /* Estilo para secciones de contenido extenso */
+        .content-block {
+            padding: 3rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* Estilo para el código arancelario */
+        .tariff-code {
+            color: #ef4444; 
+            font-weight: 700;
+        }
+
+        /* Estilo para las tarjetas de producto (efecto hover) */
+        .product-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.2), 0 5px 10px -5px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Estilo del menú de navegación fijo */
+        .navbar-fixed {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        /* Estilo para la tabla de criterios */
+        .criterios-table th {
+            background-color: #d1d5db;
+            color: #1f2937;
+        }
+
+        /* Estilo del texto de fundamento legal */
+        .legal-foundation {
+            border-left: 4px solid #3b82f6;
+            padding-left: 1rem;
+            background-color: #eff6ff;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+        }
+        .legal-foundation strong {
+            color: #1e40af;
+        }
+    </style>
+</head>
+<body class="text-secondary-gray">
+
+    <!-- Bloque de Datos de Productos (Usado por JS para renderizar la tabla) -->
+    <script>
+        const productsData = [
+            // --- PRODUCTOS BASE (ANTERIORES) ---
+            {
+                id: 'p1',
+                title: 'Pasta de Fibras de Papel Reciclado',
+                tariff: '4706.20.10.00',
+                section: 'X (Cap. 47)',
+                image: 'https://placehold.co/600x400/10b981/ffffff?text=Fibras+Recicladas',
+                description: 'Materia prima secundaria obtenida por disgregación y tratamiento de papel o cartón de desecho y desperdicio (Partida 47.07), esencial para la industria papelera de segundo uso.',
+                analysis: `
+                    <h4 class="text-xl font-semibold text-primary-blue mb-2">Análisis Técnico Detallado:</h4>
+                    <p class="mb-4">Este producto se obtiene mediante un proceso secundario (disgregación mecánica, destintado, lavado). Su clasificación se rige por la especificidad de su origen: NO proviene de materias primas vírgenes.</p>
+                    <p class="legal-foundation">
+                        <strong>RGI 1 y 6 Aplicadas:</strong> La Partida <strong>47.06</strong> es la única que nombra la "Pasta de fibras obtenidas de papel o cartón reciclado". La <strong>RGI 6</strong> especifica la subpartida <strong>4706.20</strong>, reservada para esta única fuente fibrosa.
+                    </p>
+                    <h5 class="text-lg font-medium mt-4">Criterios de Verificación:</h5>
+                    <ul class="list-disc list-inside ml-4 space-y-1">
+                        <li>Certificación del origen (Partida 47.07).</li>
+                        <li>Análisis de contenido de cenizas y residuales.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'p2',
+                title: 'Desperdicios y Desechos de Papel/Cartón (Reciclaje)',
+                tariff: '4707.90.00.00',
+                section: 'X (Cap. 47)',
+                image: 'https://placehold.co/600x400/9333ea/ffffff?text=Desechos+para+Reciclar',
+                description: 'Materiales descartados (recortes, periódicos, cartón corrugado usado) cuyo destino es la fabricación de pasta celulósica. Clave para políticas ambientales.',
+                analysis: `
+                    <h4 class="text-xl font-semibold text-primary-blue mb-2">Análisis Técnico Detallado:</h4>
+                    <p class="mb-4">La Partida <strong>47.07</strong> cubre toda clase de desechos y desperdicios aptos para reciclaje. La naturaleza del desecho (ej. cartón corrugado, papel prensa) es lo que define la subpartida.</p>
+                    <p class="legal-foundation">
+                        <strong>RGI 1 y Notas de Capítulo:</strong> La **RGI 1** aplica el texto de la Partida <strong>47.07</strong> por descripción unívoca. La <strong>RGI 6</strong> establece la subpartida <strong>4707.90</strong> para los demás desperdicios, usualmente mixtos o sin clasificar específicamente en 4707.10, 4707.20 o 4707.30.
+                    </p>
+                    <h5 class="text-lg font-medium mt-4">Consideraciones Aduaneras:</h5>
+                    <ul class="list-disc list-inside ml-4 space-y-1">
+                        <li>Debe estar acondicionado en balas o paquetes.</li>
+                        <li>El destino debe ser la fabricación de pasta.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'p3',
+                title: 'Corcho Natural en Bruto o Simplemente Preparado',
+                tariff: '4501.10.00.00',
+                section: 'IX (Cap. 45)',
+                image: 'https://placehold.co/600x400/f59e0b/ffffff?text=Corcho+Bruto',
+                description: 'Corteza del alcornoque (Quercus suber) tal como se obtiene o tratada mínimamente (cocido, aplanado) para preservación o facilidad de transporte.',
+                analysis: `
+                    <h4 class="text-xl font-semibold text-primary-blue mb-2">Análisis Técnico Detallado:</h4>
+                    <p class="mb-4">El concepto "simplemente preparado" se limita a tratamientos que no cambian la forma fundamental. La cocción elimina taninos y facilita el aplanado, pero no se considera un trabajo que desplace a manufactura.</p>
+                    <p class="legal-foundation">
+                        <strong>RGI 1:</strong> Clasificación directa en <strong>45.01</strong> por el texto de partida. La **RGI 6** específica la subpartida <strong>4501.10</strong> que designa el "Corcho natural en bruto o simplemente preparado". Un mayor trabajo (ej. escuadrado) lo llevaría a 45.02.
+                    </p>
+                    <h5 class="text-lg font-medium mt-4">Ejemplo Práctico de Desplazamiento:</h5>
+                    <table class="w-full criterios-table text-sm mt-3">
+                        <thead>
+                            <tr>
+                                <th class="p-2 border border-gray-300">Estado del Corcho</th>
+                                <th class="p-2 border border-gray-300">Clasificación Arancelaria</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-2 border border-gray-300">Corcho en planchas hervidas</td>
+                                <td class="p-2 border border-gray-300 font-mono">4501.10</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border border-gray-300">Corcho natural escuadrado en bloques</td>
+                                <td class="p-2 border border-gray-300 font-mono">4502.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                `
+            },
+            {
+                id: 'p4',
+                title: 'Ataúdes de Madera',
+                tariff: '4421.20.00.00',
+                section: 'IX (Cap. 44)',
+                image: 'https://placehold.co/600x400/94a3b8/ffffff?text=Manufactura+Final+de+Madera',
+                description: 'Artículo de uso final fabricado principalmente en madera, ensamblado y terminado. Representa un caso de una subpartida específica dentro de una partida residual.',
+                analysis: `
+                    <h4 class="text-xl font-semibold text-primary-blue mb-2">Análisis Técnico Detallado:</h4>
+                    <p class="mb-4">El ataúd es una manufactura de madera que no encaja en las partidas específicas anteriores del Capítulo 44 (ej. marcos, herramientas). La Partida <strong>44.21</strong> ("Las demás manufacturas de madera") es el punto de partida.</p>
+                    <p class="legal-foundation">
+                        <strong>RGI 1 y RGI 6 - Uso Específico:</strong> La **RGI 1** dirige a la Partida residual <strong>44.21</strong>. Sin embargo, la **RGI 6** obliga a usar el texto de la subpartida <strong>4421.20</strong>, que designa explícitamente "Ataúdes". La especificidad de la subpartida prima sobre la generalidad de la partida superior.
+                    </p>
+                    <h5 class="text-lg font-medium mt-4">Argumento:</h5>
+                    <p>La primacía de la RGI 6 establece que, si bien 44.21 es general, la existencia de 4421.20 anula la naturaleza residual para este producto concreto, garantizando la clasificación correcta.</p>
+                `
+            },
+            {
+                id: 'p5',
+                title: 'Pasta Química al Sulfato (Kraft) Cruda de Coníferas',
+                tariff: '4703.11.00.00',
+                section: 'X (Cap. 47)',
+                image: 'https://placehold.co/600x400/15803d/ffffff?text=Pasta+Kraft+Virgen',
+                description: 'Pasta celulósica virgen de alta resistencia, obtenida por el proceso químico sulfato (Kraft), sin blanquear y proveniente de maderas coníferas. Usada para cartón de embalaje.',
+                analysis: `
+                    <h4 class="text-xl font-semibold text-primary-blue mb-2">Análisis Técnico Detallado:</h4>
+                    <p class="mb-4">La clasificación se basa en tres criterios técnicos: 1) Proceso (sulfato), 2) Condición (cruda/sin blanquear), 3) Tipo de madera (coníferas).</p>
+                    <p class="legal-foundation">
+                        <strong>RGI 1 y 6 - Triple Criterio:</strong> La **RGI 1** la ubica en <strong>47.03</strong>. La **RGI 6** exige aplicar la distinción secuencial de subpartidas: 4703.1 (Cruda) y 4703.11 (De coníferas). El blanqueo (4703.2x) o el tipo de madera (4703.19) son determinantes para la correcta desagregación.
+                    </p>
+                    <h5 class="text-lg font-medium mt-4">Importancia del Blanqueo:</h5>
+                    <p>Si estuviera blanqueada, cambiaría a 4703.21, lo que afecta su uso y valoración aduanera.</p>
+                `
+            },
+            
+            // --- PRODUCTOS ADICIONALES (6 a 17) ---
+
+            {
+                id: 'p6',
+                title: 'Madera Aserrada de Pino (Coníferas), Cepillada',
+                tariff: '4407.11.10.00',
+                section: 'IX (Cap. 44)',
+                image: 'https://placehold.co/600x400/4f46e5/ffffff?text=Madera+Cepillada',
+                description: 'Madera de coníferas cortada longitudinalmente (aserrada o desdoblada) y tratada superficialmente por cepillado. Su clasificación se mantiene en la Partida de maderas simplemente desbastadas.',
+                analysis: `
+                    <h4 class="text-xl font-semibold text-primary-blue mb-2">Análisis Técnico Detallado:</h4>
+                    <p class="mb-4">El cepillado es considerado un trabajo superficial que facilita el uso, pero no convierte la madera en una "manufactura" de las Partidas 44.14 a 44.21. La Partida <strong>44.07</strong> cubre la madera aserrada cuyo espesor es superior a 6 mm.</p>
+                    <p class="legal-foundation">
+                        <strong>RGI 1 y Notas de Capítulo:</strong> La **Nota 2 del Capítulo 44** es crucial, ya que define los tratamientos permitidos sin desplazar la madera de estado "simplemente desbastada" (ej. cepillado, lijado, uniones a los extremos). Por tanto, la **RGI 1** la fija en <strong>44.07</strong>. La **RGI 6** la lleva a <strong>4407.11</strong> por ser de Pino (coníferas).
+                    </p>
+                    <h5 class="text-lg font-medium mt-4">Principio Clave:</h5>
+                    <p>El cepillado y el lijado son trabajos primarios, no secundarios de manufactura.</p>
+                `
+            },
+            {
+                id: 'p7',
+                title: 'Tableros de Partículas (Aglomerados) de Madera',
+                tariff: '4410.11.00.00',
+                section: 'IX (Cap. 44)',
+                image: 'https://placehold.co/600x400/8b5cf6/ffffff?text=Tablero+Aglomerado',
+                description: 'Tableros planos obtenidos por aglomeración de partículas de madera (virutas, astillas, aserrín) con la adición de resinas o aglutinantes orgánicos, bajo presión y calor.',
+                analysis: `
+                    <h4 class="text-xl font-semibold text-primary-blue mb-2">Análisis Técnico Detallado:</h4>
+                    <p class="mb-4">Este producto se diferencia de la madera natural y contrachapada porque es un material **reconstituido**. La Partida <strong>44.10</strong> está dedicada exclusivamente a este tipo de tableros, basándose en la naturaleza del material constitutivo (partículas).</p>
+                    <p class="legal-foundation">
+                        <strong>RGI 1:</strong> La Partida <strong>44.10</strong> tiene un texto específico e inequívoco: "Tableros de partículas y tableros similares, de madera...". La **RGI 6** clasifica en <strong>4410.11</strong> si es un tablero de partículas simple (no recubierto) y no orientado (no OSB).
+                    </p>
+                    <h5 class="text-lg font-medium mt-4">Composición es el Criterio:</h5>
+                    <p>El criterio fundamental es la composición de partículas aglomeradas, lo que prima sobre cualquier otra característica, según la estructura de la Partida 44.10.</p>
+                `
+            },
+            {
+                id: 'p8',
+                title: 'Puertas de Madera Contrachapada (Para Construcción)',
+                tariff: '4418.20.00.00',
+                section: 'IX (Cap. 44)',
+                image: 'https://placehold.co/600x400/2563eb/ffffff?text=Puerta+Manufacturada',
+                description: 'Artículos de carpintería y de construcción concebidos para ser incorporados permanentemente a una edificación. La subpartida es específica en cuanto a su función.',
+                analysis: `
+                    <h4 class="text-xl font-semibold text-primary-blue mb-2">Análisis Técnico Detallado:</h4>
+                    <p class="mb-4">La Partida <strong>44.18</strong> abarca las "Obras de carpintería y piezas de carpintería para construcciones...". Una puerta, incluso si está desmontada, se considera un artículo completo para la construcción.</p>
+                    <p class="legal-foundation">
+                        <strong>RGI 1 y 6:</strong> La **RGI 1** las sitúa en <strong>44.18</strong>. La **RGI 6** es específica en la subpartida <strong>4418.20</strong>: "Puertas y sus marcos, contramarcos y umbrales". Esto anula la posibilidad de clasificarse como simples "manufacturas de madera" (44.21).
+                    </p>
+                    <h5 class="text-lg font-medium mt-4">Uso de la Partida 44.18:</h5>
+                    <p>El criterio de clasificación es el **destino final** y la función estructural dentro de una obra civil.</p>
+                `
+            },
+            {
+                id: 'p9',
+                title: 'Corcho Aglomerado en Bloques',
+                tariff: '4504.10.00.00',
+                section: 'IX (Cap. 45)',
+                image: 'https://placehold.co/600x400/fb923c/ffffff?text=Corcho+Aglomerado',
+                description: 'Corcho obtenido a partir de partículas de corcho natural que han sido aglomeradas con o sin aglutinantes. Es un corcho reconstituido o artificial, usado para aislamiento.',
+                analysis: `
+                    <h4 class="text-xl font-semibold text-primary-blue mb-2">Análisis Técnico Detallado:</h4>
+                    <p class="mb-4">La diferencia técnica con el corcho natural (45.01) es su proceso de fabricación artificial: fragmentación y posterior aglomeración. Esto le otorga propiedades de aislamiento uniformes.</p>
+                    <p class="legal-foundation">
+                        <strong>RGI 1:</strong> El Capítulo 45 dedica la Partida <strong>45.04</strong> específicamente al "Corcho aglomerado (incluso con aglutinante) y manufacturas de corcho aglomerado". La **RGI 6** confirma la subpartida <strong>4504.10</strong> para los bloques, planchas, hojas y tiras.
+                    </p>
+                    <h5 class="text-lg font-medium mt-4">Base de Clasificación:</h5>
+                    <p>El criterio es la **naturaleza artificial** o reconstituida del material.</p>
+                `
+            },
+            {
+                id: 'p10',
+                title: 'Leña y Ramas en Trozos para Combustible',
+                tariff: '4401.11.00.00',
+                section: 'IX (Cap. 44)',
+                image: 'https://placehold.co/600x400/be123c/ffffff?text=Leña+Combustible',
+                description: 'Madera en estado bruto, cortada o troceada, utilizada exclusivamente como combustible. Su condición de "leña" es el destino principal que determina su partida.',
+                analysis: `
+                    <h4 class="text-xl font-semibold text-primary-blue mb-2">Análisis Técnico Detallado:</h4>
+                    <p class="mb-4">La Partida <strong>44.01</strong> se enfoca en la madera en la forma más elemental (leña, astillas, serrín). La leña debe presentarse en trozos o briquetas.</p>
+                    <p class="legal-foundation">
+                        <strong>RGI 1 y 6:</strong> La **RGI 1** la fija en <strong>44.01</strong> ("Leña..."). La **RGI 6** distingue entre la leña simple (4401.11) y la leña aglomerada (pellets, 4401.3x). La Partida 4401.11 se aplica a la leña no aglomerada de coníferas.
+                    </p>
+                    <h5 class="text-lg font-medium mt-4">Distinción Crucial:</h5>
+                    <p>La Partida 44.01 se diferencia de la 44.03 (madera en bruto) porque la leña ya está cortada y destinada al consumo energético.</p>
+                `
+            },
+            {
+                id: 'p11',
+                title: 'Papel Prensa en Bobinas o Rollos',
+                tariff: '4801.00.00.00',
+                section: 'X (Cap. 48)',
+                image: 'https://placehold.co/600x400/94a3b8/ffffff?text=Papel+Prensa',
+                description: 'Papel sin estucar ni revestir, de gramaje específico (generalmente 40-65 g/m²), con una composición fibrosa particular y destinado exclusivamente a la impresión de periódicos.',
+                analysis: `
+                    <h4 class="text-xl font-semibold text-primary-blue mb-2">Análisis Técnico Detallado:</h4>
+                    <p class="mb-4">El Papel Prensa (Newsprint) es la única Partida del Capítulo 48 definida por su **uso exclusivo**. Sus características técnicas (gramaje, rugosidad, composición de fibras mecánicas y químicas) son estrictas y dictadas por las Notas de subpartida.</p>
+                    <p class="legal-foundation">
+                        <strong>RGI 1 - Partida Unívoca:</strong> La Partida <strong>48.01</strong> es la más específica y unívoca: "Papel prensa...". Su clasificación es prioritaria sobre las partidas de papel sin estucar (ej. 48.02) gracias a la **Nota de Capítulo que lo define**. No requiere aplicación de RGI 6 porque la Partida es de 6 dígitos.
+                    </p>
+                    <h5 class="text-lg font-medium mt-4">Criterio de Uso:</h5>
+                    <p>Si el papel, aunque similar, no cumple con los requisitos técnicos para ser "papel prensa", debe desplazarse a 48.02 o 48.05.</p>
+                `
+            },
+            {
+                id: 'p12',
+                title: 'Papel y Cartón para Escritura, Estucado (Peso > 150 g/m²)',
+                tariff: '4810.13.10.00',
+                section: 'X (Cap. 48)',
+                image: 'https://placehold.co/600x400/16a34a/ffffff?text=Papel+Estucado',
+                description: 'Papel que ha sido tratado superficialmente (estucado o cuché) para mejorar la calidad de impresión. Su clasificación depende de si es en bobinas/hojas y de su gramaje.',
+                analysis: `
+                    <h4 class="text-xl font-semibold text-primary-blue mb-2">Análisis Técnico Detallado:</h4>
+                    <p class="mb-4">El estucado es un recubrimiento de sustancias minerales (caolín, carbonato) que le confiere una superficie lisa. La Partida <strong>48.10</strong> agrupa estos papeles recubiertos.</p>
+                    <p class="legal-foundation">
+                        <strong>RGI 1 y 6 - Condición Superficial y Peso:</strong> La **RGI 1** lo ubica en <strong>48.10</strong>. La **RGI 6** establece una doble distinción: 1) Si está recubierto con caolín (4810.13) y 2) Su peso, discriminando entre los de $150 g/m^2$ o menos (4810.13.10.00) y los demás. Este criterio de peso es fundamental para la desagregación arancelaria.
+                    </p>
+                    <h5 class="text-lg font-medium mt-4">Cálculo de Gramaje:</h5>
+                    <p>La medición precisa del gramaje es vital para confirmar la clasificación a nivel de 8 o 10 dígitos.</p>
+                `
+            },
+            {
+                id: 'p13',
+                title: 'Cajas Plegables de Cartón Corrugado',
+                tariff: '4819.10.00.00',
+                section: 'X (Cap. 48)',
+                image: 'https://placehold.co/600x400/eab308/ffffff?text=Cajas+Embalaje',
+                description: 'Envases de cartón, incluso plegados o sin montar, utilizados para el embalaje y transporte de mercancías. Su diseño plegable es inherente a la subpartida.',
+                analysis: `
+                    <h4 class="text-xl font-semibold text-primary-blue mb-2">Análisis Técnico Detallado:</h4>
+                    <p class="mb-4">La Partida <strong>48.19</strong> agrupa todos los artículos de envase de papel o cartón. La subpartida <strong>4819.10</strong> se reserva específicamente para las "Cajas de cartón corrugado".</p>
+                    <p class="legal-foundation">
+                        <strong>RGI 1 y RGI 6 - Función de Contención:</strong> La **RGI 1** ubica el producto por su función de contención o embalaje en <strong>48.19</strong>. La **RGI 6** utiliza el tipo de material base (cartón corrugado) para la subpartida <strong>4819.10</strong>.
+                    </p>
+                    <h5 class="text-lg font-medium mt-4">Diferenciación:</h5>
+                    <p>Las cajas no corrugadas, plegables o no, se clasificarían en 4819.20 o subsiguientes, lo que subraya la importancia de la estructura del cartón (corrugado/liso).</p>
+                `
+            },
+            {
+                id: 'p14',
+                title: 'Bobinas Jumbo de Papel Higiénico (sin cortar)',
+                tariff: '4803.00.10.00',
+                section: 'X (Cap. 48)',
+                image: 'https://placehold.co/600x400/4c00ff/ffffff?text=Papel+Sanitario',
+                description: 'Papel de alta absorbencia, rugosidad y resistencia a la rotura en húmedo, en rollos madre (jumbo) o bobinas, previo a su corte para el consumidor final. Destinado a usos sanitarios.',
+                analysis: `
+                    <h4 class="text-xl font-semibold text-primary-blue mb-2">Análisis Técnico Detallado:</h4>
+                    <p class="mb-4">La Partida <strong>48.03</strong> cubre el papel del tipo utilizado para fines domésticos o sanitarios (incluyendo tisú, toallas, servilletas). El criterio es el **destino funcional** y no el gramaje.</p>
+                    <p class="legal-foundation">
+                        <strong>RGI 1:</strong> La Partida <strong>48.03</strong> ("Papel... para usos domésticos o sanitarios...") es la descripción legal. La **RGI 6** establece la subpartida <strong>4803.00</strong>, la cual se desagrega a 10 dígitos basándose en la presentación (rollos madre) o si ya está cortado al tamaño de consumo final.
+                    </p>
+                    <h5 class="text-lg font-medium mt-4">Criterio del Estado:</h5>
+                    <p>Si el producto ya estuviera en rollos de uso final, iría a otra subpartida nacional, demostrando que el nivel de manufactura es decisivo.</p>
+                `
+            },
+            {
+                id: 'p15',
+                title: 'Pastas Químicas al Sulfito, Cruda (Disolvente)',
+                tariff: '4704.11.00.00',
+                section: 'X (Cap. 47)',
+                image: 'https://placehold.co/600x400/3b82f6/ffffff?text=Pasta+Sulfito',
+                description: 'Pasta celulósica virgen obtenida mediante el proceso químico al sulfito (utilizando sales de ácidos sulfurosos), sin blanquear y adecuada para ser disuelta y utilizada en la fabricación de derivados (rayón, celofán).',
+                analysis: `
+                    <h4 class="text-xl font-semibold text-primary-blue mb-2">Análisis Técnico Detallado:</h4>
+                    <p class="mb-4">La Partida <strong>47.04</strong> cubre las pastas al sulfito. Se diferencia de 47.03 (Sulfato/Kraft) por el agente químico empleado y, generalmente, ofrece fibras más claras pero menos resistentes.</p>
+                    <p class="legal-foundation">
+                        <strong>RGI 1 y 6 - Proceso y Disolución:</strong> La **RGI 1** la fija en <strong>47.04</strong>. La **RGI 6** se aplica en dos niveles: 1) 4704.1 (Cruda), 2) 4704.11 (Para disolver). El uso de "para disolver" indica una pasta de alta pureza celulósica, lo que es un criterio técnico de subpartida.
+                    </p>
+                    <h5 class="text-lg font-medium mt-4">Clave Técnica:</h5>
+                    <p>La pureza de la celulosa (capacidad de disolverse) es el elemento técnico que define la subpartida 4704.11 sobre las pastas de calidad para papel (4704.19).</p>
+                `
+            },
+            {
+                id: 'p16',
+                title: 'Madera Chapada (Planchas de Cubierta), Espesor ≤ 6 mm',
+                tariff: '4408.10.00.00',
+                section: 'IX (Cap. 44)',
+                image: 'https://placehold.co/600x400/06b6d4/ffffff?text=Madera+Chapada',
+                description: 'Hojas delgadas de madera, obtenidas por desenrollo o rebanado, usadas principalmente para recubrir superficies o como capas exteriores en contrachapado. El espesor es el límite técnico.',
+                analysis: `
+                    <h4 class="text-xl font-semibold text-primary-blue mb-2">Análisis Técnico Detallado:</h4>
+                    <p class="mb-4">La Partida <strong>44.08</strong> se define por el espesor: no superior a 6 mm. Si superara este espesor, pasaría a 44.07. Se diferencian por la forma de obtención (chapa, por desenrollo) y no por el tipo de madera.</p>
+                    <p class="legal-foundation">
+                        <strong>RGI 1 y Notas de Capítulo:</strong> La **Nota 1 del Capítulo 44** es la que define y limita esta partida por el espesor máximo (6 mm). La **RGI 1** la fija en <strong>44.08</strong>. La **RGI 6** distingue por el tipo de madera. 4408.10.00.00 es la subpartida específica para madera de coníferas.
+                    </p>
+                    <h5 class="text-lg font-medium mt-4">Espesor como Límite Legal:</h5>
+                    <p>El espesor de 6 mm no es una sugerencia, sino un límite legal establecido por las Notas del SA para diferenciar la chapa (44.08) de la madera aserrada (44.07).</p>
+                `
+            },
+            {
+                id: 'p17',
+                title: 'Vajilla y Artículos de Cocina de Madera',
+                tariff: '4419.11.00.00',
+                section: 'IX (Cap. 44)',
+                image: 'https://placehold.co/600x400/84cc16/ffffff?text=Utensilios+de+Madera',
+                description: 'Artículos de uso doméstico fabricados en madera, tales como tablas de cortar, cucharas, tenedores, cuencos y otros utensilios. La clasificación es por uso funcional específico.',
+                analysis: `
+                    <h4 class="text-xl font-semibold text-primary-blue mb-2">Análisis Técnico Detallado:</h4>
+                    <p class="mb-4">La Partida <strong>44.19</strong> abarca las "Vajillas y demás artículos de mesa o de cocina, de madera". Es una partida que clasifica por el uso final específico, diferenciándose de las demás manufacturas (44.21).</p>
+                    <p class="legal-foundation">
+                        <strong>RGI 1:</strong> El texto de la Partida <strong>44.19</strong> es la clasificación primaria. La **RGI 6** establece la subpartida <strong>4419.11</strong> para la vajilla de bambú o 4419.12 para la de madera tropical. Usamos un código ejemplo generalizado.
+                    </p>
+                    <h5 class="text-lg font-medium mt-4">Criterio de Exclusión:</h5>
+                    <p>Esta partida excluye artículos con partes metálicas esenciales (ej. cuchillos con mango de madera) y los desplaza a la Sección XV (Metales Comunes) por la RGI 3b.</p>
+                `
+            }
+            // FIN DE DATOS DE PRODUCTOS
+        ];
+
+        // Función para renderizar dinámicamente las secciones de producto
+        function renderProductSections() {
+            const container = document.getElementById('product-sections-container');
+            if (!container) return;
+
+            productsData.forEach(product => {
+                const sectionHtml = `
+                    <section id="${product.id}" class="content-block py-12 md:py-16">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <h2 class="text-3xl md:text-4xl font-extrabold text-primary-blue mb-8 border-b-4 border-accent-red pb-2 flex justify-between items-end">
+                                ${product.title}
+                                <span class="text-lg font-mono font-bold text-accent-red">${product.tariff}</span>
+                            </h2>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                                <!-- Columna de Imagen/Resumen -->
+                                <div class="md:col-span-1">
+                                    <div class="bg-gray-100 p-6 rounded-xl shadow-lg h-full border-t-4 border-primary-blue">
+                                        <h3 class="text-xl font-bold text-gray-800 mb-3">Resumen del Producto</h3>
+                                        <p class="mb-4">${product.description}</p>
+                                        <p class="text-sm font-semibold mt-4">
+                                            Sección Aplicada: <span class="bg-primary-blue text-white px-3 py-1 rounded-full text-xs">${product.section}</span>
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Columna de Análisis Técnico -->
+                                <div class="md:col-span-2">
+                                    <div class="bg-white p-8 rounded-xl shadow-deep product-card">
+                                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Fundamento Técnico y Argumentación Legal</h3>
+                                        ${product.analysis}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Imágenes de Referencia (Placeholder) -->
+                            <div class="mt-8 text-center bg-gray-50 p-4 rounded-lg">
+                                <span class="text-sm text-gray-500 italic">Imagen de Referencia Técnica:</span>
+                                <img src="${product.image}" alt="Imagen de ${product.title}" class="mt-2 w-full max-w-lg mx-auto rounded-lg shadow-xl">
+                            </div>
+                        </div>
+                    </section>
+                `;
+                container.innerHTML += sectionHtml;
+            });
+        }
+
+        // Llamar a la función al cargar la página
+        window.onload = renderProductSections;
+    </script>
+
+    <!-- 1. Navegación Fija y Encabezado -->
+    <header class="navbar-fixed bg-gray-900 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Título Principal -->
+                <a href="#inicio" class="text-2xl font-black text-white hover:text-accent-red transition duration-300">
+                    ANÁLISIS ARANCELARIO PANAMÁ
+                </a>
+                
+                <!-- Menú de Navegación (Desktop) -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#intro-panama" class="text-gray-300 hover:text-primary-blue hover:bg-white px-3 py-2 rounded-md text-sm font-medium transition duration-300">Introducción</a>
+                    <a href="#productos-inicio" class="text-gray-300 hover:text-primary-blue hover:bg-white px-3 py-2 rounded-md text-sm font-medium transition duration-300">Productos</a>
+                    <a href="#base-legal" class="text-gray-300 hover:text-primary-blue hover:bg-white px-3 py-2 rounded-md text-sm font-medium transition duration-300">Base Legal</a>
+                    <a href="#interpretacion" class="text-gray-300 hover:text-primary-blue hover:bg-white px-3 py-2 rounded-md text-sm font-medium transition duration-300">Criterios</a>
+                    <a href="#conclusiones" class="text-gray-300 hover:text-primary-blue hover:bg-white px-3 py-2 rounded-md text-sm font-medium transition duration-300">Conclusiones</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Sección de Inicio (Hero) -->
+    <section id="inicio" class="content-block bg-primary-blue text-white py-20 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-7xl font-black mb-4 tracking-tight">
+                INFORME TÉCNICO ARANCELARIO
+            </h1>
+            <p class="text-xl md:text-2xl font-light max-w-4xl mx-auto mb-8 opacity-90">
+                Guía completa sobre la aplicación de las Reglas Generales Interpretativas (RGI) y el Arancel de Importación en la República de Panamá.
+            </p>
+            <a href="#intro-panama" class="inline-block bg-accent-red text-white text-lg font-bold py-3 px-8 rounded-full shadow-deep hover:shadow-hover-glow transition duration-300 transform hover:scale-105">
+                Comenzar Análisis
+            </a>
+        </div>
+    </section>
+
+    <!-- 3. Introducción General sobre Clasificación Arancelaria en Panamá -->
+    <section id="intro-panama" class="content-block bg-white py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6 border-l-4 border-primary-blue pl-4">
+                Introducción a la Clasificación Arancelaria en Panamá
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <div class="lg:col-span-2">
+                    <p class="text-xl mb-6 text-gray-700">
+                        La clasificación arancelaria en la República de Panamá se rige estrictamente por la Nomenclatura del Sistema Armonizado (SA), una herramienta internacional administrada por la Organización Mundial de Aduanas (OMA). Este sistema de codificación, adoptado a través de Leyes y Decretos Ejecutivos, garantiza la uniformidad en la aplicación de gravámenes y la recolección de estadísticas de comercio exterior.
+                    </p>
+                    <p class="mb-4">
+                        La correcta determinación del código arancelario (a 10 dígitos en la nomenclatura nacional) es un proceso técnico-jurídico que debe seguir las seis Reglas Generales Interpretativas (RGI), las Notas Legales de Sección y de Capítulo, y los textos de Partida. Un error en la clasificación puede generar controversias aduaneras, multas y la aplicación incorrecta de tratamientos preferenciales o no preferenciales.
+                    </p>
+                    <p class="mb-4 bg-gray-50 p-4 rounded-lg italic border-l-2 border-gray-400">
+                        En Panamá, el Arancel Nacional está adaptado al SA a nivel de 6 dígitos, con desagregaciones posteriores para propósitos de impuestos (ITBMS), requisitos no arancelarios y acuerdos comerciales específicos, utilizando los 4 dígitos restantes.
+                    </p>
+                </div>
+                <!-- Columna de Diagrama/Visual -->
+                <div class="lg:col-span-1 flex items-center justify-center bg-gray-100 p-6 rounded-xl shadow-md">
+                    
+                </div>
+            </div>
+            
+            <h3 class="text-2xl font-bold text-gray-800 mt-10 mb-4">Objetivo de este Análisis</h3>
+            <p>
+                El presente informe tiene como objetivo proporcionar el fundamento técnico y legal explícito para la clasificación de **17 productos** de las Secciones IX (Madera y sus manufacturas, Corcho, Cestería) y X (Pasta de madera, Papel y Cartón) del Arancel Nacional de Importación, demostrando la aplicación rigurosa de las RGI 1 y 6.
+            </p>
+        </div>
+    </section>
+    
+    <!-- 4. Secciones por Producto (Contenido Generado por JS) -->
+    <div id="productos-inicio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6 border-b-4 border-gray-300 pb-2">
+            Análisis de 17 Productos Específicos (SA Secciones IX y X)
+        </h2>
+    </div>
+
+    <div id="product-sections-container">
+        <!-- Las 17 secciones de productos se insertarán aquí mediante JavaScript -->
+    </div>
+
+    <!-- 5. Base Legal Detallada (Panamá) -->
+    <section id="base-legal" class="content-block bg-primary-blue text-white py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-6 border-b-4 border-accent-red pb-2">
+                Base Legal Panameña Aplicada al Arancel de Importación
+            </h2>
+            <p class="text-xl font-light mb-8">
+                La aplicación del Arancel en Panamá se sustenta en normativas de alto rango que lo integran plenamente al marco legal aduanero y de comercio exterior.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Columna 1: Normativa General -->
+                <div class="bg-gray-800 p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-bold text-accent-red mb-4">Normas Relevantes del Arancel Nacional</h3>
+                    <ul class="space-y-4">
+                        <li class="border-b border-gray-700 pb-2">
+                            <span class="font-bold">Decreto Ejecutivo N° 559 (2018):</span> Aprueba y pone en vigencia la Versión 2017 del Sistema Armonizado. Establece la estructura de 10 dígitos y las tasas arancelarias aplicables. Es la fuente primaria de los códigos y gravámenes.
+                        </li>
+                        <li class="border-b border-gray-700 pb-2">
+                            <span class="font-bold">Ley 10 de 1997 (Código Aduanero):</span> Contiene las disposiciones generales que rigen la potestad aduanera. Aunque no clasifica, otorga el marco legal para la exigencia del cumplimiento arancelario.
+                        </li>
+                        <li>
+                            <span class="font-bold">Reglas Generales Interpretativas (RGI):</span> Son parte integral de la nomenclatura (Anexo del Decreto N° 559). Tienen valor legal vinculante y son la herramienta primordial para resolver cualquier controversia de clasificación.
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Columna 2: Criterios Aplicados -->
+                <div class="bg-gray-800 p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-bold text-accent-red mb-4">Criterios Legales Aplicados a los Productos</h3>
+                    <p class="mb-4">
+                        Para los productos de las Secciones IX y X, los funcionarios aduaneros deben aplicar las siguientes jerarquías:
+                    </p>
+                    <ol class="list-decimal list-inside ml-4 space-y-3">
+                        <li>
+                            <span class="font-bold">RGI 1 (Primacía del Texto):</span> Los productos como la "Pasta Química al Sulfato" se clasifican directamente por el texto de la Partida 47.03, ya que la descripción de la partida es **inequívoca** e incluye el proceso de obtención.
+                        </li>
+                        <li>
+                            <span class="font-bold">RGI 6 (Nivel de Subpartida):</span> Para casos como los "Ataúdes" (4421.20) o las "Pastas de Fibras Recicladas" (4706.20), la RGI 6 exige la aplicación de las Notas de Subpartida y los textos completos de las subpartidas, siempre y cuando la RGI 1 haya establecido la Partida correcta.
+                        </li>
+                        <li>
+                            <span class="font-bold">Notas de Capítulo y Sección:</span> Son las únicas herramientas que pueden **excluir o incluir** productos, teniendo preeminencia sobre el texto de partida (Ejemplo: Notas que definen el corcho aglomerado, Cap. 45).
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Nota Explicativa y Análisis Interpretativo -->
+    <section id="interpretacion" class="content-block py-16 md:py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6 border-l-4 border-accent-red pl-4">
+                Análisis Interpretativo y Jerarquía de las RGI
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Columna de Jerarquía de Reglas -->
+                <div class="bg-white p-6 rounded-xl shadow-deep">
+                    <h3 class="text-2xl font-bold text-primary-blue mb-4">El Vínculo Indisoluble RGI 1 y RGI 6</h3>
+                    <p class="mb-4">
+                        Las RGI 1 y 6 son el alfa y omega de la clasificación. La **RGI 1** establece que la clasificación se determinará legalmente según el texto de las Partidas y las Notas de Sección o de Capítulo. Si esto es suficiente, el proceso termina en el nivel de 4 dígitos.
+                    </p>
+                    <p class="mb-4 legal-foundation">
+                        Cuando se requiere descender a un código de 6, 8 o 10 dígitos, la **RGI 6** entra en juego. Esta regla estipula que la clasificación en las subpartidas de una misma Partida se determinará legalmente por los textos de estas subpartidas y las Notas de subpartida, <span class="font-bold">aplicándose, *mutatis mutandis*, las reglas precedentes</span> (RGI 1 a 5).
+                    </p>
+                    
+                    <p class="mt-4 text-sm italic text-gray-600">
+                        Este mecanismo garantiza que el criterio legal aplicado en el nivel de Partida (RGI 1) se extienda consistentemente a los niveles desagregados (RGI 6).
+                    </p>
+                </div>
+                
+                <!-- Columna de Tablas Comparativas -->
+                <div class="bg-white p-6 rounded-xl shadow-deep">
+                    <h3 class="text-2xl font-bold text-primary-blue mb-4">Criterios Diferenciadores en Pasta de Papel</h3>
+                    <p class="mb-4">
+                        La distinción entre pastas celulósicas (Capítulo 47) se basa en la tecnología de obtención, lo que obliga al importador a conocer a profundidad el proceso industrial de su producto.
+                    </p>
+                    <table class="w-full criterios-table text-sm border-collapse mt-3 shadow-md">
+                        <thead>
+                            <tr>
+                                <th class="p-2 border border-gray-300">Tipo de Pasta</th>
+                                <th class="p-2 border border-gray-300">Proceso Clave</th>
+                                <th class="p-2 border border-gray-300">Partida (RGI 1)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-2 border border-gray-300">Mecánica</td>
+                                <td class="p-2 border border-gray-300">Solo trituración (fibras cortas)</td>
+                                <td class="p-2 border border-gray-300 font-mono text-accent-red">47.01</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border border-gray-300">Sosa/Sulfato (Kraft)</td>
+                                <td class="p-2 border border-gray-300">Químico (alta resistencia)</td>
+                                <td class="p-2 border border-gray-300 font-mono text-accent-red">47.03</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border border-gray-300">Semi-química</td>
+                                <td class="p-2 border border-gray-300">Mecánico y Químico combinado</td>
+                                <td class="p-2 border border-gray-300 font-mono text-accent-red">47.04</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border border-gray-300">Reciclado</td>
+                                <td class="p-2 border border-gray-300">Pasta de origen secundario (desechos)</td>
+                                <td class="p-2 border border-gray-300 font-mono text-accent-red">47.06</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Conclusiones -->
+    <section id="conclusiones" class="content-block py-16 md:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6 border-l-4 border-primary-blue pl-4">
+                Conclusiones Generales del Informe
+            </h2>
+            <div class="max-w-5xl mx-auto text-lg space-y-6">
+                <p>
+                    El análisis de los **17 productos** de las Secciones IX y X confirma que la clasificación arancelaria en Panamá, basada en el Sistema Armonizado, es un proceso riguroso que no permite ambigüedades si se siguen correctamente las Reglas Generales Interpretativas.
+                </p>
+                <p class="legal-foundation border-accent-red bg-red-50 text-gray-800">
+                    La clave radica en la aplicación secuencial de la **RGI 1** para establecer la Partida (4 dígitos) basada en el texto y las Notas Legales, seguida de la **RGI 6** para descender al nivel de subpartida (6 a 10 dígitos) respetando los criterios de tipo de material, proceso de obtención y condición (cruda, blanqueada, espesor, uso final, etc.).
+                </p>
+                <p>
+                    Se destaca que los criterios técnicos como el espesor (44.07 vs 44.08), el gramaje (48.10), el uso exclusivo (48.01) o el proceso químico (47.03 vs 47.04) son los elementos que definen la clasificación en los niveles más desagregados del Arancel Nacional, por lo que la documentación técnica del producto es imprescindible para el cumplimiento aduanero.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Pie de Página -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p class="mb-2">
+                © 2025 Dashboard Analítico Arancelario. Desarrollado con Tailwind CSS para una experiencia profesional y responsiva.
+            </p>
+            <p>
+                <a href="#inicio" class="text-primary-blue hover:text-white transition duration-300">Volver al Inicio</a> | 
+                <span class="text-gray-500">Documento Técnico Legal.</span>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
